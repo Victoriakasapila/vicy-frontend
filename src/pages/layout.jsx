@@ -1,27 +1,41 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, NavLink } from "react-router-dom";
 
-function Layout() {
+function Layout({ profile }) {
+  const year = new Date().getFullYear();
+
   return (
     <div className="container">
-
-      {/* NAVBAR ONLY ONCE */}
       <nav>
         <div className="logo">
           Victoria<span>.</span>
         </div>
-
         <ul>
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/about">About</Link></li>
-          <li><Link to="/skills">Skills</Link></li>
-          <li><Link to="/projects">Projects</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
+          <li>
+            <NavLink to="/" end>
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/about">About</NavLink>
+          </li>
+          <li>
+            <NavLink to="/skills">Skills</NavLink>
+          </li>
+          <li>
+            <NavLink to="/projects">Projects</NavLink>
+          </li>
+          <li>
+            <NavLink to="/contact">Contact</NavLink>
+          </li>
         </ul>
       </nav>
 
-      {/* PAGE CONTENT CHANGES HERE */}
       <Outlet />
 
+      <footer>
+        © {year} {profile?.name || "Victoria Kasapila"} Portfolio | Designed with
+        Creativity ✨
+      </footer>
     </div>
   );
 }
